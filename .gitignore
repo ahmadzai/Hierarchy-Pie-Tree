@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# build output / artifacts
+.tmp/
+.api/
+dist/
+*.pbiviz
+webpack.statistics*.html
+*.log
+
+# tooling / editor / local
+.claude/
+.vscode/
+.DS_Store

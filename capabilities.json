@@ -1,0 +1,132 @@
+{
+  "dataRoles": [
+    {
+      "displayName": "Category levels",
+      "name": "category",
+      "kind": "Grouping",
+      "description": "One or more columns, top level first. Order = drill order."
+    },
+    {
+      "displayName": "Value",
+      "name": "measure",
+      "kind": "Measure",
+      "description": "The numeric measure to sum across the hierarchy.",
+      "requiredTypes": [{ "numeric": true }, { "integer": true }]
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "conditions": [
+        { "category": { "max": 7 }, "measure": { "max": 1 } }
+      ],
+      "categorical": {
+        "categories": {
+          "for": { "in": "category" },
+          "dataReductionAlgorithm": { "top": { "count": 30000 } }
+        },
+        "values": {
+          "select": [{ "for": { "in": "measure" } }]
+        }
+      }
+    }
+  ],
+  "objects": {
+    "labels": {
+      "displayName": "Data labels",
+      "properties": {
+        "show": { "displayName": "Show", "type": { "bool": true } },
+        "showValue": { "displayName": "Show value", "type": { "bool": true } },
+        "fontFamily": { "displayName": "Font family", "type": { "formatting": { "fontFamily": true } } },
+        "fontSize": { "displayName": "Font size", "type": { "formatting": { "fontSize": true } } },
+        "bold": { "displayName": "Bold", "type": { "bool": true } },
+        "italic": { "displayName": "Italic", "type": { "bool": true } },
+        "fontColor": { "displayName": "Font color", "type": { "fill": { "solid": { "color": true } } } },
+        "position": {
+          "displayName": "Placement",
+          "type": { "enumeration": [
+            { "value": "auto", "displayName": "Auto (beside node)" },
+            { "value": "custom", "displayName": "Custom (X / Y offset)" }
+          ] }
+        },
+        "offsetX": { "displayName": "X offset (px)", "type": { "numeric": true } },
+        "offsetY": { "displayName": "Y offset (px)", "type": { "numeric": true } },
+        "wrap": { "displayName": "Wrap text", "type": { "bool": true } },
+        "wrapWidth": { "displayName": "Wrap width (px)", "type": { "numeric": true } },
+        "background": { "displayName": "Label background", "type": { "bool": true } },
+        "backgroundColor": { "displayName": "Background color", "type": { "fill": { "solid": { "color": true } } } },
+        "backgroundOpacity": { "displayName": "Background opacity (%)", "type": { "numeric": true } }
+      }
+    },
+    "nodes": {
+      "displayName": "Nodes",
+      "properties": {
+        "minRadius": { "displayName": "Min radius (px)", "type": { "numeric": true } },
+        "maxRadius": { "displayName": "Max radius (px)", "type": { "numeric": true } },
+        "innerRadiusPct": { "displayName": "Donut hole %", "type": { "numeric": true } },
+        "expandTop": { "displayName": "Expand largest branch by default", "type": { "bool": true } }
+      }
+    },
+    "colors": {
+      "displayName": "Branch colors",
+      "properties": {
+        "mode": {
+          "displayName": "Branch colors",
+          "type": { "enumeration": [
+            { "value": "auto", "displayName": "Automatic (Tableau 10)" },
+            { "value": "scheme", "displayName": "Color scheme" },
+            { "value": "custom", "displayName": "Custom per branch" }
+          ] }
+        },
+        "scheme": {
+          "displayName": "Scheme",
+          "type": { "enumeration": [
+            { "value": "tableau10", "displayName": "Tableau 10" },
+            { "value": "category10", "displayName": "Category 10" },
+            { "value": "set2", "displayName": "Set 2" },
+            { "value": "set3", "displayName": "Set 3" },
+            { "value": "paired", "displayName": "Paired" },
+            { "value": "dark2", "displayName": "Dark 2" },
+            { "value": "pastel1", "displayName": "Pastel 1" }
+          ] }
+        },
+        "fill": { "displayName": "Color", "type": { "fill": { "solid": { "color": true } } } }
+      }
+    },
+    "links": {
+      "displayName": "Links",
+      "properties": {
+        "colorSource": {
+          "displayName": "Color",
+          "type": { "enumeration": [
+            { "value": "family", "displayName": "Branch color" },
+            { "value": "neutral", "displayName": "Neutral grey" },
+            { "value": "custom", "displayName": "Custom color" }
+          ] }
+        },
+        "customColor": { "displayName": "Custom color", "type": { "fill": { "solid": { "color": true } } } },
+        "minWidth": { "displayName": "Min width (px)", "type": { "numeric": true } },
+        "maxWidth": { "displayName": "Max width (px)", "type": { "numeric": true } },
+        "curved": { "displayName": "Curved links", "type": { "bool": true } },
+        "opacity": { "displayName": "Opacity (%)", "type": { "numeric": true } }
+      }
+    },
+    "interactions": {
+      "displayName": "Interactions",
+      "properties": {
+        "nodeClick": {
+          "displayName": "Node click action",
+          "type": { "enumeration": [
+            { "value": "toggle", "displayName": "Expand / collapse only" },
+            { "value": "filter", "displayName": "Cross-filter only" },
+            { "value": "both", "displayName": "Both (toggle + filter)" }
+          ] }
+        }
+      }
+    }
+  },
+  "supportsHighlight": false,
+  "supportsKeyboardFocus": true,
+  "supportsMultiVisualSelection": true,
+  "tooltips": { "supportedTypes": { "default": true, "canvas": true }, "roles": ["measure"] },
+  "privileges": []
+}

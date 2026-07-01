@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "allowJs": false,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "declaration": false,
+    "target": "ES2017",
+    "module": "ES2015",
+    "moduleResolution": "node",
+    "ignoreDeprecations": "5.0",
+    "sourceMap": true,
+    "outDir": "./.tmp/build/",
+    "lib": ["ES2017", "DOM"],
+    "skipLibCheck": true,
+    "strict": false
+  },
+  "files": ["src/visual.ts"],
+  "include": ["src/*.ts"]
+}

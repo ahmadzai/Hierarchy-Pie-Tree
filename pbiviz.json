@@ -1,0 +1,20 @@
+{
+  "visual": {
+    "name": "hierarchyPieTree",
+    "displayName": "Hierarchy Pie Tree - Khan",
+    "guid": "hierarchyPieTree7F4C1A2B9D6E4F0A8C3B5E2D1A0F9C84",
+    "visualClassName": "Visual",
+    "version": "1.0.0.0",
+    "description": "Collapsible horizontal tree with pie/donut nodes. Aggregates a multi-level category hierarchy by composite path key and SUMs the measure, so duplicate sibling names and deep hierarchies total correctly.",
+    "supportUrl": "https://github.com/ahmadzai/Hierarchy-Pie-Tree/issues",
+    "gitHubUrl": "https://github.com/ahmadzai/Hierarchy-Pie-Tree"
+  },
+  "apiVersion": "5.4.0",
+  "author": { "name": "Wazir Khan Ahmadzai", "email": "wazir_khan2001@yahoo.com" },
+  "assets": { "icon": "assets/icon.png" },
+  "externalJS": [],
+  "style": "style/visual.less",
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "stringResources": []
+}
