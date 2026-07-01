@@ -49,6 +49,8 @@ export class Visual implements IVisual {
     private root: TNode | null = null;      // last-built tree (for keyboard root actions)
     private focusKey: string | null = null; // node key to refocus after a keyboard re-render
     private categories: DataViewCategoryColumn[] | null = null; // last category columns (for colours)
+    private lblViewW = 0;                    // viewport width, for label fit calculations
+    private lblMarginLeft = 0;               // left margin, so labels know their absolute X
 
     // high-contrast theme (populated each update from the host colour palette)
     private hc = false;
@@ -128,9 +130,18 @@ export class Visual implements IVisual {
         this.assignColors(root, categories);
 
         // ---- layout (collapse-aware) ----
-        const margin = { top: 16, right: 140, bottom: 16, left: 110 };
+        // Reserve more room on the right (leaf labels are long) and a moderate left
+        // gutter; both scale with the viewport so labels have space to wrap into.
+        const margin = {
+            top: 16,
+            right: Math.max(150, Math.min(320, width * 0.34)),
+            bottom: 16,
+            left: Math.max(100, Math.min(220, width * 0.18))
+        };
         const innerW = Math.max(10, width - margin.left - margin.right);
         const innerH = Math.max(10, height - margin.top - margin.bottom);
+        this.lblViewW = width;
+        this.lblMarginLeft = margin.left;
 
         const childrenAccessor = (d: TNode): TNode[] | null =>
             (this.collapsed.has(d.key) ? null : (d.childList.length ? d.childList : null));
@@ -638,9 +649,26 @@ export class Visual implements IVisual {
             .style("font-style", L.italic.value ? "italic" : "normal")
             .style("fill", color);
 
-        const nameLines = (L.wrap.value && node.name.indexOf(" ") >= 0)
-            ? this.wrapLines(text, node.name, Math.max(20, L.wrapWidth.value))
-            : [node.name];
+        // How much horizontal room this label has before it would clip at the visual
+        // edge. Right-side (leaf) labels are the ones that ran off the edge before.
+        const absX = this.lblMarginLeft + d.y;
+        let avail: number;
+        if (custom) avail = Math.max(40, L.wrapWidth.value || 9999);
+        else if (hasKids) avail = absX - outerR - pad - 2;                 // room to the left
+        else avail = this.lblViewW - absX - outerR - pad - 2;             // room to the right
+        avail = Math.max(40, avail);
+
+        let nameLines: string[];
+        if (L.wrap.value && node.name.indexOf(" ") >= 0) {
+            // wrap to the user's width if set, but never wider than the available space
+            const wUser = L.wrapWidth.value > 0 ? L.wrapWidth.value : avail;
+            nameLines = this.wrapLines(text, node.name, Math.min(wUser, avail));
+        } else if (!custom) {
+            // no wrap: shrink-to-fit with an ellipsis so it never clips at the edge
+            nameLines = [this.truncateToWidth(text, node.name, avail)];
+        } else {
+            nameLines = [node.name];
+        }
 
         const totalLines = nameLines.length + (L.showValue.value ? 1 : 0);
         const lhEm = 1.15;
@@ -697,6 +725,25 @@ export class Visual implements IVisual {
         if (cur) lines.push(cur);
         meas.remove();
         return lines.length ? lines : [str];
+    }
+
+    // Shrink a single line to fit maxWidth, appending an ellipsis when it's clipped.
+    private truncateToWidth(text: any, str: string, maxWidth: number): string {
+        const meas = text.append("tspan").attr("x", -9999);
+        meas.text(str);
+        if ((meas.node() as SVGTextElement).getComputedTextLength() <= maxWidth) {
+            meas.remove();
+            return str;
+        }
+        let lo = 0, hi = str.length;
+        while (lo < hi) {
+            const mid = Math.ceil((lo + hi) / 2);
+            meas.text(str.slice(0, mid) + "…");
+            if ((meas.node() as SVGTextElement).getComputedTextLength() <= maxWidth) lo = mid;
+            else hi = mid - 1;
+        }
+        meas.remove();
+        return lo > 0 ? str.slice(0, lo).trimEnd() + "…" : "…";
     }
 
     private isSelected(node: TNode, ids: ISelectionId[]): boolean {

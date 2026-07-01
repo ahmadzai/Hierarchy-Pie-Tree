@@ -112,7 +112,7 @@ class NodesCard extends FormattingSettingsCard {
     maxRadius = new formattingSettings.NumUpDown({
         name: "maxRadius",
         displayName: "Max radius (px)",
-        value: 26
+        value: 18
     });
     innerRadiusPct = new formattingSettings.NumUpDown({
         name: "innerRadiusPct",
