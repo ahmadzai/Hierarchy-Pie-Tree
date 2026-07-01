@@ -10,7 +10,7 @@
     "gitHubUrl": "https://github.com/ahmadzai/Hierarchy-Pie-Tree"
   },
   "apiVersion": "5.4.0",
-  "author": { "name": "Wazir Khan Ahmadzai", "email": "wazir_khan2001@yahoo.com" },
+  "author": { "name": "Wazir Khan Ahmadzai", "email": "wazir.ahmadzai@gmail.com" },
   "assets": { "icon": "assets/icon.png" },
   "externalJS": [],
   "style": "style/visual.less",
